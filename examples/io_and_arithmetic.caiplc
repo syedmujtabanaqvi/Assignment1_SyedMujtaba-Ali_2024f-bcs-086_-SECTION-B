@@ -1,0 +1,4 @@
+Yo a = 0
+Ask a
+Yo result = a Times 2 Plus 3
+Say "Result:", result

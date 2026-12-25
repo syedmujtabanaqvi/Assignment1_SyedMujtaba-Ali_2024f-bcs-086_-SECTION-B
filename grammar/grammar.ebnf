@@ -1,0 +1,52 @@
+program        = { statement } ;
+
+statement      = declaration
+               | assignment
+               | input_stmt
+               | output_stmt
+               | if_stmt
+               | while_stmt
+               | repeat_stmt ;
+
+declaration    = "Yo" identifier [ "=" expression ] [ ";" ] ;
+assignment     = "Make" identifier "=" expression [ ";" ] ;
+input_stmt     = "Ask" identifier [ ";" ] ;
+output_stmt    = "Say" expression { "," expression } [ ";" ] ;
+
+if_stmt        = "If" expression "Then"
+                   { statement }
+                 [ "Else" { statement } ]
+                 "End" ;
+
+while_stmt     = "While" expression "Do"
+                   { statement }
+                 "End" ;
+
+repeat_stmt    = "Repeat" { statement } "Until" expression [ ";" ] ;
+
+expression     = or_expr ;
+or_expr        = and_expr { ( "Or" | "or" ) and_expr } ;
+and_expr       = equality_expr { ( "And" | "and" ) equality_expr } ;
+equality_expr  = comparison_expr { ( "==" | "!=" | "Equal" | "Not Equal" )
+                  comparison_expr } ;
+comparison_expr= additive_expr { ( "<" | "<=" | ">" | ">=" | "Less"
+                  | "Less Equal" | "Greater" | "Greater Equal" )
+                  additive_expr } ;
+additive_expr  = multiplicative_expr { ( "+" | "-" | "Plus" | "Minus" )
+                  multiplicative_expr } ;
+multiplicative_expr = unary_expr { ( "*" | "/" | "%" | "Times" | "Divide" | "Mod" )
+                      unary_expr } ;
+unary_expr     = [ "Not" | "-" ] unary_expr | primary ;
+primary        = integer | float | string | boolean | identifier
+               | "(" expression ")" ;
+
+integer        = digit { digit } ;
+float          = digit { digit } "." digit { digit } ;
+string         = '"' { string_char | escape } '"'
+               | "'" { string_char | escape } "'" ;
+boolean        = "True" | "False" ;
+identifier     = identifier_start { identifier_continue } ;
+identifier_start = letter | "_" ;
+identifier_continue = letter | digit | "_" ;
+digit          = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+letter         = "A" | ... | "Z" | "a" | ... | "z" ;

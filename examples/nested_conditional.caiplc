@@ -1,0 +1,10 @@
+Yo score = 85
+If score GreaterEqual 50 Then
+If score GreaterEqual 80 Then
+Say "excellent"
+Else
+Say "pass"
+End
+Else
+Say "fail"
+End
